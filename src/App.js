@@ -1,23 +1,35 @@
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+import AddUser from "./components/AddUser";
+import AddBook from "./components/AddBook";
+import BorrowBook from "./components/BorrowBook";
+import BorrowedBooks from "./components/BorrowedBooks";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="library-container">
+
+      <h1>📚 Library Management System 📚</h1>
+
+      <div className="shelf">
+
+        <div className="shelf-section">
+          <AddUser />
+        </div>
+
+        <div className="shelf-section">
+          <AddBook />
+        </div>
+
+        <div className="shelf-section">
+          <BorrowBook />
+        </div>
+
+        <div className="shelf-section">
+          <BorrowedBooks />
+        </div>
+
+      </div>
+
     </div>
   );
 }

@@ -1,70 +1,74 @@
-# Getting Started with Create React App
+# Library Management System (React + OOP)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Overview
 
-## Available Scripts
+This project is a simplified **Library Management System** built using **React** and **Object-Oriented Design (OOD) principles**.
+It manages users, books, and borrowing transactions while demonstrating **modular design and design patterns**.
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+* Add new users (Student or Teacher)
+* Add books to the library
+* Borrow books
+* Return borrowed books
+* View currently borrowed books
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Subsystems
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+The system is divided into three main subsystems:
 
-### `npm test`
+1. **User Management**
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+   * Handles creation and storage of users.
+   * Uses an abstract `User` class with `Student` and `Teacher` subclasses.
 
-### `npm run build`
+2. **Book Management**
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+   * Manages book records and availability.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+3. **Borrowing System**
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+   * Handles borrowing transactions and book returns.
 
-### `npm run eject`
+## Design Patterns Used
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Factory Pattern
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+`UserFactory` is used to create different types of users (`Student` or `Teacher`) without modifying existing code.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Singleton Pattern
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+`LibrarySystem` is implemented as a Singleton to ensure there is only **one central library system instance** managing users, books, and transactions.
 
-## Learn More
+## Main Classes
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+* `User` (abstract)
+* `Student`
+* `Teacher`
+* `Book`
+* `BorrowTransaction`
+* `LibrarySystem`
+* `UserFactory`
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Technologies
 
-### Code Splitting
+* React
+* JavaScript (ES6)
+* Object-Oriented Programming concepts
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## How It Works
 
-### Analyzing the Bundle Size
+1. Users are created using the **UserFactory**.
+2. Books are added to the system.
+3. A user can borrow a book if it is available.
+4. Borrow transactions are stored in the **LibrarySystem**.
+5. Borrowed books can be viewed and returned.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Purpose
 
-### Making a Progressive Web App
+The goal of this project is to demonstrate:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+* Object-oriented programming
+* Modular design
+* Use of design patterns in a practical system
+* Basic state management in React
